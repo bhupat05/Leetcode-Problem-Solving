@@ -1,23 +1,27 @@
-// Last updated: 4/13/2026, 11:13:17 AM
+// Last updated: 12/6/2026, 12:33:54 PM
 1class Solution {
 2public:
-3    int arrangeCoins(int n) {
-4        int l = 1;
-5        int r = n;
-6        int result = 0;
-7
-8        while(l <= r) {
-9            int mid = l + (r - l) / 2;
-10
-11            long long sum = (long long)mid * (mid + 1) / 2;
-12
-13            if(sum > n) {
-14                r = mid - 1;
-15            } else {
-16                result = mid;
-17                l = mid + 1;
-18            }
-19        }
-20        return result;
-21    }
-22};
+3    int search(vector<int>& nums, int target) {
+4        int l = 0;
+5        int r = nums.size() - 1;
+6
+7        while(l <= r) {
+8            int mid = l + (r - l) / 2;
+9            if(nums[mid] == target) return mid;
+10            if(nums[mid] <= nums[r]) {
+11                if(target > nums[mid] && target <= nums[r]) {
+12                    l = mid + 1;
+13                } else {
+14                    r = mid - 1;
+15                }
+16            } else {
+17                if(target < nums[mid] && target > nums[r]) {
+18                    r = mid - 1;
+19                } else {
+20                    l = mid + 1;
+21                }
+22            }
+23        }   
+24        return -1;
+25    }
+26};
