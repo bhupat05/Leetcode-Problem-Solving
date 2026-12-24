@@ -1,4 +1,4 @@
-// Last updated: 8/13/2026, 12:04:57 AM
+// Last updated: 12/24/2026, 10:37:59 PM
 1class Solution {
 2public:
 3    int bulbSwitch(int n) {
