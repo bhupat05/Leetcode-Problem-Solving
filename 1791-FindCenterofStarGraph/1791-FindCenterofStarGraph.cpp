@@ -1,4 +1,4 @@
-// Last updated: 4/4/2026, 12:18:39 AM
+// Last updated: 12/31/2026, 11:21:30 PM
 1class Solution {
 2public:
 3    int findCenter(vector<vector<int>>& edges) {
